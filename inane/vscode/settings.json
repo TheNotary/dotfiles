@@ -35,6 +35,9 @@
     "git.addAICoAuthor":"off",
 
     // Copilot, Changes daily
+    "github.copilot.chat.searchSubagent.enabled": true,
+    "github.copilot.chat.codesearch.agent.enabled": true,
+
     // "chat.advanced.omitBaseAgentInstructions": true,
     // "chat.omitBaseAgentInstructions": true,
     "github.copilot.enable": {
@@ -268,6 +271,23 @@
                 }
             }
         ]
+    },
+    "vscode.temporaryDefaultToLocalHarness": true,
+    "chat.tips.enabled": false,
+    "chat.tools.terminal.autoApprove": {
+        "/^cd scripts && bundle exec rspec$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^bundle exec rspec$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    },
+    "chat.mcp.serverSampling": {
+        "Azure MCP Server Provider: Azure MCP": {
+            "allowedDuringChat": true
+        }
     },
 
     "bottom_of_config": "Anything below this line should be organized above",
