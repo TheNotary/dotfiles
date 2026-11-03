@@ -101,10 +101,9 @@ vim.opt.termguicolors = true
 
 local last_move = nil
 
-local function repeatable(action, opposite, repeat_key)
+local function repeatable(action)
   return function()
-    last_move = { next = action, prev = opposite }
-    vim.fn['repeat#set'](vim.keycode(repeat_key))
+    last_move = action
     action()
   end
 end
@@ -127,13 +126,7 @@ require('gitsigns').setup{
       else
         gitsigns.nav_hunk('next')
       end
-    end, function()
-      if vim.wo.diff then
-        vim.cmd.normal({'[c', bang = true})
-      else
-        gitsigns.nav_hunk('prev')
-      end
-    end, ']c')
+    end)
 
     local prev_hunk = repeatable(function()
       if vim.wo.diff then
@@ -141,24 +134,13 @@ require('gitsigns').setup{
       else
         gitsigns.nav_hunk('prev')
       end
-    end, function()
-      if vim.wo.diff then
-        vim.cmd.normal({']c', bang = true})
-      else
-        gitsigns.nav_hunk('next')
-      end
-    end, '[c')
+    end)
 
     map('n', ']c', next_hunk)
     map('n', '[c', prev_hunk)
     map('n', ';', function()
       if last_move then
-        last_move.next()
-      end
-    end)
-    map('n', ',', function()
-      if last_move then
-        last_move.prev()
+        last_move()
       end
     end)
 
