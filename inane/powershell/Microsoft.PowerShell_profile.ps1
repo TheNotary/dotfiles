@@ -31,3 +31,8 @@ function prompt {
     # IMPORTANT: return a string so PowerShell considers the prompt "drawn"
     return " "
 }
+
+# alias to the winget version of edit if it's installed
+if (Test-Path -LiteralPath "$env:LOCALAPPDATA\Microsoft\WinGet\Links\edit.exe" -PathType Leaf) {
+    Set-Alias -Name edit -Value "$env:LOCALAPPDATA\Microsoft\WinGet\Links\edit.exe"
+}
