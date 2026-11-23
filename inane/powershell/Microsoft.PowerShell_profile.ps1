@@ -36,3 +36,14 @@ function prompt {
 if (Test-Path -LiteralPath "$env:LOCALAPPDATA\Microsoft\WinGet\Links\edit.exe" -PathType Leaf) {
     Set-Alias -Name edit -Value "$env:LOCALAPPDATA\Microsoft\WinGet\Links\edit.exe"
 }
+
+function az-work() {
+  $env:AZURE_CONFIG_DIR = "C:/l/.azure_work"
+#   "/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" \
+#     --profile-directory="[EDGE_BROWSER_PROFILE_NAME]" \
+#     https://microsoft.com/devicelogin &
+  az login --use-device-code
+}
+
+# $env:AZURE_CONFIG_DIR = "C:/l/.azure_work"
+# $env.AZURE_CONFIG_DIR = "C:/l/.azure_demo"
