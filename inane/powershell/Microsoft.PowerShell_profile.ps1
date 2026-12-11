@@ -45,5 +45,10 @@ function az-work() {
   az login --use-device-code
 }
 
+function az-demo() {
+  $env:AZURE_CONFIG_DIR = "C:/l/.azure_demo"
+  az login --use-device-code
+}
+
 # $env:AZURE_CONFIG_DIR = "C:/l/.azure_work"
 # $env.AZURE_CONFIG_DIR = "C:/l/.azure_demo"

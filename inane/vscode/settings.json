@@ -297,6 +297,5 @@
     "bottom_of_config": "Anything below this line should be organized above",
     "@azure.argTenant": "",
     "rubyLsp.rubyExecutablePath": "c:\\Ruby40-arm\\bin\\ruby.exe",
-    "dev.containers.mountWaylandSocket": false,
-    "chat.viewSessions.orientation": "stacked" // fixes bug where vscode crashes booting dev containers
+    "dev.containers.mountWaylandSocket": false // fixes bug where vscode crashes booting dev containers
 }
