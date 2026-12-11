@@ -1,5 +1,13 @@
 fnm env --use-on-cd --shell powershell | Out-String | Invoke-Expression
 
+$ggrabPath = Join-Path $HOME 'dotfiles\aliases\ggrab.ps1'
+if (Test-Path -LiteralPath $ggrabPath -PathType Leaf) {
+  . $ggrabPath
+}
+else {
+  Write-Warning "ggrab helper not found: $ggrabPath"
+}
+
 function foobar { foobar_templates @args }
 
 function gis { git status @args }
