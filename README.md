@@ -43,6 +43,12 @@ Once complete that should create backups of all files it tries to overwrite and 
 Not all apps use a single config file, rather they keep an entire folder of configs.  Those complex configurations can be version controlled too.  For instance, the `~/.atom/config.cson` file is a prominent config file in atom.  To manage it, create the folder(s) `dotfiles/complex/atom` in this repo.  Now running `./make.rb` will soft link any files placed in the `dotfiles/complex/atom/config.cson` to `~/.atom/config.cson`.  Please note that this only works one layer deep as written.
 
 
+## Windows Terminal
+
+The portable Windows Terminal configuration is `inane/windows_terminal/settings.json`. `make.rb` links it into the packaged Terminal `LocalState` directory, so this tracked file is authoritative for settings shared across machines. Any existing local `settings.json` is backed up before it is replaced; machine-specific edits to that file are not merged automatically.
+
+Do not add `state.json` or the provider-owned `%LOCALAPPDATA%/Microsoft/Windows Terminal/Fragments/Microsoft.WSL` directory to the repository. Windows Terminal generates those files per machine; they contain generated profile IDs, WSL distribution IDs, and absolute icon paths. Repository-owned fragments under `inane/windows_terminal/fragments` are linked into a separate `Dotfiles` namespace. Their commands should use portable names such as `wsl.exe -d Ubuntu`, rather than machine-specific distribution IDs. Additional profiles supplied by WSL, Visual Studio, or Azure Cloud Shell are still regenerated when the corresponding application is installed.
+
 ## Credits
 Inspired by the bash script from https://github.com/michaeljsmalley
 

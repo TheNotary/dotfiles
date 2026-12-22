@@ -97,9 +97,14 @@ def backup_and_link_inane(mapping)
   source_dir = mapping[:source_dir]
   backup_dir = mapping[:backup_dir]
   dest_dir = mapping.dig(:dest_dir, current_os)
+  return if dest_dir.nil?
+
+  FileUtils.mkdir_p(dest_dir)
+  excluded_files = mapping.fetch(:exclude, [])
 
   Dir.children(source_dir).each do |file|
-    next if dest_dir.nil?
+    next if excluded_files.include?(file)
+
     source = File.join(source_dir, file)
     dest   = File.join(dest_dir, file)
     backup = File.join(backup_dir, file)
@@ -258,8 +263,16 @@ inane_mappings = [
   {
     source_dir: File.join(DOTFILES_DIR, "inane", "windows_terminal"),
     backup_dir: File.join(BACKUP_DIR, "inane_windows_terminal"),
+    exclude: ["fragments"],
     dest_dir: {
       windows: File.join(ENV.fetch("LOCALAPPDATA", File.join(Dir.home, "AppData", "Local")), "Packages", "Microsoft.WindowsTerminal_8wekyb3d8bbwe", "LocalState"),
+    }
+  },
+  {
+    source_dir: File.join(DOTFILES_DIR, "inane", "windows_terminal", "fragments"),
+    backup_dir: File.join(BACKUP_DIR, "inane_windows_terminal_fragments"),
+    dest_dir: {
+      windows: File.join(ENV.fetch("LOCALAPPDATA", File.join(Dir.home, "AppData", "Local")), "Microsoft", "Windows Terminal", "Fragments")
     }
   },
   {

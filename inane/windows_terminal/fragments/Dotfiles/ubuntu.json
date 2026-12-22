@@ -1,0 +1,45 @@
+{
+  "profiles": [
+    {
+      "colorScheme": "Ubuntu",
+      "commandline": "wsl.exe -d Ubuntu",
+      "cursorShape": "filledBox",
+      "font": {
+        "face": "Ubuntu Mono",
+        "size": 13
+      },
+      "guid": "{b7d77b71-c898-563c-bc88-93080eb6d2f6}",
+      "name": "Ubuntu",
+      "pathTranslationStyle": "wsl",
+      "startingDirectory": "~",
+      "suppressApplicationTitle": true,
+      "wsl.distribution-type": "ubuntu",
+      "wsl.distribution-version": "24.04"
+    }
+  ],
+  "schemes": [
+    {
+      "background": "#300A24",
+      "black": "#171421",
+      "blue": "#0037DA",
+      "brightBlack": "#767676",
+      "brightBlue": "#08458F",
+      "brightCyan": "#2C9FB3",
+      "brightGreen": "#26A269",
+      "brightPurple": "#A347BA",
+      "brightRed": "#C01C28",
+      "brightWhite": "#F2F2F2",
+      "brightYellow": "#A2734C",
+      "cursorColor": "#FFFFFF",
+      "cyan": "#3A96DD",
+      "foreground": "#FFFFFF",
+      "green": "#26A269",
+      "name": "Ubuntu",
+      "purple": "#881798",
+      "red": "#C21A23",
+      "selectionBackground": "#FFFFFF",
+      "white": "#CCCCCC",
+      "yellow": "#A2734C"
+    }
+  ]
+}
