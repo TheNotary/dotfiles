@@ -8,7 +8,7 @@ _net_stat() {
 			return text
 		}
 		function print_net(net, padding) {
-			padding = 6 - length(sprintf("%d", net))
+			padding = 3 - length(sprintf("%d", net))
 			printf "%*s%s", padding, "", colored_net(net)
 		}
 		$1 != "-" {
