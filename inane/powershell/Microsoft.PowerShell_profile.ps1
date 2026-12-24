@@ -1,11 +1,15 @@
 fnm env --use-on-cd --shell powershell | Out-String | Invoke-Expression
 
-$ggrabPath = Join-Path $HOME 'dotfiles\aliases\ggrab.ps1'
-if (Test-Path -LiteralPath $ggrabPath -PathType Leaf) {
-  . $ggrabPath
+$aliasesPath = Join-Path $HOME '.aliases'
+if (Test-Path -LiteralPath $aliasesPath -PathType Container) {
+  Get-ChildItem -LiteralPath $aliasesPath -Filter '*.ps1' -File |
+    Sort-Object Name |
+    ForEach-Object {
+      . $_.FullName
+    }
 }
 else {
-  Write-Warning "ggrab helper not found: $ggrabPath"
+  Write-Warning "Aliases directory not found: $aliasesPath"
 }
 
 function foobar { foobar_templates @args }
