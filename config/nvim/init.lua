@@ -195,7 +195,8 @@ vim.keymap.set("n", "<leader>e", "<cmd>NvimTreeToggle<CR>", {
 
 require("nvim-tree").setup({
   view = {
-    adaptive_size = true, -- Auto-resize to fit file/folder names
+    -- adaptive_size = true, -- Auto-resize to fit file/folder names
+    width = "30%",
     side = "left",        -- Position of the tree
   },
    actions = {
