@@ -54,6 +54,11 @@
             "allowedDuringChat": true
         }
     },
+    
+    "extensions.autoCheckUpdates": false,
+    "update.enableWindowsBackgroundUpdates": false,
+    "update.mode": "none",
+    "chat.titleBar.openInAgentsWindow.enabled": false,
 
     // "chat.advanced.omitBaseAgentInstructions": true,
     // "chat.omitBaseAgentInstructions": true,
@@ -293,13 +298,10 @@
         ]
     },
     
+    "dev.containers.mountWaylandSocket": false,  // fixes bug where vscode crashes booting dev containers??
 
     "bottom_of_config": "Anything below this line should be organized above",
     "@azure.argTenant": "",
     "rubyLsp.rubyExecutablePath": "c:\\Ruby40-arm\\bin\\ruby.exe",
-    "dev.containers.mountWaylandSocket": false,
-    "extensions.autoCheckUpdates": false,
-    "update.enableWindowsBackgroundUpdates": false,
-    "update.mode": "none",
-    "chat.titleBar.openInAgentsWindow.enabled": false // fixes bug where vscode crashes booting dev containers
+    "chat.viewSessions.orientation": "stacked"
 }
